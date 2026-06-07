@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Walvox Studio - Portfolio</title>
+
+  <!-- Tailwind CSS CDN (Play CDN — JIT) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#1E3A5F',
+              50:  '#EEF3F8',
+              100: '#C5D7E8',
+              700: '#1E3A5F',
+              900: '#0F1E31',
+            },
+          },
+          fontFamily: {
+            heading: ['"Space Grotesk"', 'sans-serif'],
+            body:    ['"Inter"', 'sans-serif'],
+          },
+        },
+      },
+    }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    /* ─── Base ─────────────────────────────────────────── */
+    * { box-sizing: border-box; margin: 0; }
+    body  { font-family: 'Inter', sans-serif; }
+    h1, h2, h3, h4 { font-family: 'Space Grotesk', sans-serif; }
+
+    /* ─── Sticky Header ─────────────────────────────────── */
+    #site-header {
+      transition: box-shadow 0.35s ease, background 0.35s ease;
+    }
+    #site-header.scrolled {
+      box-shadow: 0 4px 24px rgba(30, 58, 95, 0.10);
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+    }
+
+    /* ─── Nav Underline Hover ────────────────────────────── */
+    .nav-link { position: relative; padding-bottom: 2px; }
+    .nav-link::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0;
+      width: 0; height: 2px;
+      background: #F59E0B;
+      border-radius: 2px;
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover::after { width: 100%; }
+
+    /* ─── Gradient Headline ─────────────────────────────── */
+    .gradient-text {
+      background: linear-gradient(130deg, #1E3A5F 0%, #2e6bbd 55%, #F59E0B 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ─── Primary Button + Ripple ───────────────────────── */
+    .btn-primary {
+      position: relative; overflow: hidden;
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #1E3A5F; color: #fff;
+      padding: 13px 28px; border-radius: 10px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600; font-size: 0.95rem;
+      border: none; cursor: pointer; text-decoration: none;
+      transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+      white-space: nowrap;
+    }
+    .btn-primary:hover {
+      transform: translateY(-4px);
+      background: #152D4A;
+      box-shadow: 0 14px 32px rgba(30, 58, 95, 0.32);
+    }
+    .btn-primary .ripple {
+      position: absolute; border-radius: 50%;
+      background: rgba(245, 158, 11, 0.35);
+      transform: scale(0);
+      animation: ripple-expand 0.65s ease-out forwards;
+      pointer-events: none;
+    }
+    @keyframes ripple-expand {
+      to { transform: scale(4.5); opacity: 0; }
+    }
+
+    /* ─── Ghost Button ──────────────────────────────────── */
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 28px; border-radius: 10px;
+      border: 2px solid #E5E7EB; color: #4B5563;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600; font-size: 0.95rem;
+      text-decoration: none; cursor: pointer;
+      transition: border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+    }
+    .btn-ghost:hover {
+      border-color: #1E3A5F; color: #1E3A5F;
+      transform: translateY(-2px);
+    }
+
+    /* ─── Section Label Chip ────────────────────────────── */
+    .section-chip {
+      display: inline-block;
+      background: #FEF3C7; color: #B45309;
+      border-radius: 99px; padding: 4px 14px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 0.09em; text-transform: uppercase;
+    }
+
+    /* ─── Scroll Reveal ─────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(38px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.in-view { opacity: 1; transform: translateY(0); }
+
+    /* Stagger delays (10 levels) */
+    .sd-1  { transition-delay:  40ms !important; }
+    .sd-2  { transition-delay: 100ms !important; }
+    .sd-3  { transition-delay: 160ms !important; }
+    .sd-4  { transition-delay: 220ms !important; }
+    .sd-5  { transition-delay: 280ms !important; }
+    .sd-6  { transition-delay: 340ms !important; }
+    .sd-7  { transition-delay: 400ms !important; }
+    .sd-8  { transition-delay: 460ms !important; }
+    .sd-9  { transition-delay: 520ms !important; }
+    .sd-10 { transition-delay: 580ms !important; }
+
+    /* ─── Team Cards ─────────────────────────────────────── */
+    .team-card {
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 18px;
+      padding: 32px 24px 24px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .team-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 24px 48px rgba(30, 58, 95, 0.13);
+      border-color: #F59E0B;
+    }
+    .team-card:focus-visible {
+      outline: 3px solid #F59E0B;
+      outline-offset: 3px;
+    }
+    .avatar-ring {
+      width: 90px; height: 90px; border-radius: 50%;
+      border: 3px solid #F59E0B;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.2rem;
+      margin: 0 auto 18px;
+      transition: border-color 0.3s ease;
+    }
+    .team-card:hover .avatar-ring { border-color: #1E3A5F; }
+
+    /* ─── Compact cards at 5-col desktop (10 members) ─── */
+    @media (min-width: 1024px) {
+      #team-grid .team-card   { padding: 22px 14px 18px; }
+      #team-grid .avatar-ring { width: 70px; height: 70px; font-size: 1.75rem; margin-bottom: 12px; }
+    }
+
+    /* ─── Tags ───────────────────────────────────────────── */
+    .tag {
+      display: inline-block;
+      background: #EEF3F8; color: #1E3A5F;
+      border-radius: 99px; padding: 3px 11px;
+      font-size: 0.70rem; font-weight: 600;
+      margin: 2px;
+    }
+    .tag-amber { background: #FEF3C7; color: #B45309; }
+
+    /* ─── Masonry Grid ───────────────────────────────────── */
+    .masonry {
+      columns: 1;
+      column-gap: 22px;
+    }
+    @media (min-width: 640px)  { .masonry { columns: 2; } }
+    @media (min-width: 1024px) { .masonry { columns: 3; } }
+
+    .masonry-card {
+      break-inside: avoid;
+      margin-bottom: 22px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #fff;
+      border: 1px solid #E5E7EB;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .masonry-card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 18px 36px rgba(30, 58, 95, 0.13);
+    }
+    .card-thumb {
+      width: 100%;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .card-thumb.ratio-landscape { aspect-ratio: 16/9; }
+    .card-thumb.ratio-portrait  { aspect-ratio: 3/4; }
+    .card-thumb.ratio-wide      { aspect-ratio: 21/9; }
+    .card-body { padding: 20px; }
+
+    /* ─── Hamburger ──────────────────────────────────────── */
+    .hamburger {
+      display: flex; flex-direction: column;
+      justify-content: center; gap: 5px;
+      width: 40px; height: 40px;
+      cursor: pointer; border: none; background: none;
+      padding: 8px;
+    }
+    .hamburger span {
+      display: block; width: 22px; height: 2px;
+      background: #1E3A5F; border-radius: 2px;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+    .hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.active span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    #mobile-menu {
+      max-height: 0; overflow: hidden;
+      transition: max-height 0.4s cubic-bezier(0.4,0,0.2,1);
+      border-top: 1px solid transparent;
+    }
+    #mobile-menu.open {
+      max-height: 320px;
+      border-top-color: #F3F4F6;
+    }
+
+    /* ─── Modal ──────────────────────────────────────────── */
+    #modal-overlay {
+      position: fixed; inset: 0;
+      background: rgba(10, 20, 38, 0.60);
+      backdrop-filter: blur(5px);
+      z-index: 2000;
+      display: flex; align-items: center; justify-content: center;
+      padding: 16px;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    #modal-overlay.open {
+      opacity: 1; pointer-events: all;
+    }
+    #modal-box {
+      background: #fff;
+      border-radius: 22px;
+      padding: 36px 32px;
+      max-width: 540px; width: 100%;
+      max-height: 92vh; overflow-y: auto;
+      position: relative;
+      transform: translateY(28px) scale(0.95);
+      transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    #modal-overlay.open #modal-box {
+      transform: translateY(0) scale(1);
+    }
+    #modal-close {
+      position: absolute; top: 16px; right: 16px;
+      width: 36px; height: 36px; border-radius: 50%;
+      background: #F3F4F6; border: none; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      color: #6B7280; font-size: 0.9rem;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    #modal-close:hover { background: #E5E7EB; color: #1F2937; }
+
+    /* Modal scrollbar */
+    #modal-box::-webkit-scrollbar { width: 4px; }
+    #modal-box::-webkit-scrollbar-thumb { background: #D1D5DB; border-radius: 2px; }
+
+    /* ─── Social Icon ────────────────────────────────────── */
+    .social-btn {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+      display: inline-flex; align-items: center; justify-content: center;
+      color: #9CA3AF; font-size: 0.85rem;
+      transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+      text-decoration: none;
+    }
+    .social-btn:hover {
+      background: #F59E0B; color: #1E3A5F;
+      transform: translateY(-3px);
+    }
+
+    /* ─── Scroll indicator dot ──────────────────────────── */
+    @keyframes bounce-slow {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(5px); }
+    }
+    .bounce-dot { animation: bounce-slow 1.6s ease-in-out infinite; }
+
+    /* ─── Custom scrollbar (global) ─────────────────────── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #F9FAFB; }
+    ::-webkit-scrollbar-thumb { background: #C5D7E8; border-radius: 3px; }
+
+    /* ─── Hero background grid ───────────────────────────── */
+    .hero-grid {
+      background-image:
+        linear-gradient(#1E3A5F 1px, transparent 1px),
+        linear-gradient(90deg, #1E3A5F 1px, transparent 1px);
+      background-size: 44px 44px;
+      opacity: 0.028;
+    }
+  </style>
+</head>
+
+<body class="bg-white text-gray-800 font-body antialiased">
+
+  <!-- ════════════════════════════════════════════
+       HEADER
+  ════════════════════════════════════════════ -->
+  <header id="site-header" class="fixed top-0 left-0 right-0 z-50 bg-white">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="flex items-center justify-between h-16">
+
+        <!-- Logo -->
+        <a href="#" class="flex items-center gap-2.5 no-underline">
+          <div class="w-8 h-8 rounded-lg bg-amber-600 flex items-center justify-center flex-shrink-0">
+            <span class="font-heading font-bold text-sm text-white">W</span>
+          </div>
+          <span class="font-heading font-bold text-navy text-lg leading-none">
+            Walvox Studio
+          </span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-7">
+          <a href="#about"    class="nav-link text-gray-500 hover:text-navy text-sm font-medium transition-colors duration-200">Giới thiệu</a>
+          <a href="#team"     class="nav-link text-gray-500 hover:text-navy text-sm font-medium transition-colors duration-200">Đội ngũ</a>
+          <a href="#projects" class="nav-link text-gray-500 hover:text-navy text-sm font-medium transition-colors duration-200">Dự án</a>
+          <a href="#contact"  class="nav-link text-gray-500 hover:text-navy text-sm font-medium transition-colors duration-200">Liên hệ</a>
+          <a href="#projects" class="btn-primary !py-2.5 !px-5 !text-sm">Xem Portfolio</a>
+        </nav>
+
+        <!-- Hamburger (mobile) -->
+        <button class="hamburger md:hidden" id="hamburger-btn" aria-label="Mở menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" role="navigation" aria-label="Menu di động">
+        <div class="flex flex-col gap-1 py-4 px-1">
+          <a href="#about"    class="mobile-link px-3 py-2.5 rounded-xl text-gray-600 hover:bg-navy-50 hover:text-navy font-medium text-sm transition-all">Giới thiệu</a>
+          <a href="#team"     class="mobile-link px-3 py-2.5 rounded-xl text-gray-600 hover:bg-navy-50 hover:text-navy font-medium text-sm transition-all">Đội ngũ</a>
+          <a href="#projects" class="mobile-link px-3 py-2.5 rounded-xl text-gray-600 hover:bg-navy-50 hover:text-navy font-medium text-sm transition-all">Dự án</a>
+          <a href="#contact"  class="mobile-link px-3 py-2.5 rounded-xl text-gray-600 hover:bg-navy-50 hover:text-navy font-medium text-sm transition-all">Liên hệ</a>
+          <div class="pt-2">
+            <a href="#projects" class="btn-primary w-full justify-center">Xem Portfolio</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+
+  <!-- ════════════════════════════════════════════
+       HERO
+  ════════════════════════════════════════════ -->
+  <section id="hero" class="relative min-h-screen flex items-center pt-16 overflow-hidden bg-white">
+
+    <!-- Background elements -->
+    <div class="absolute inset-0 hero-grid pointer-events-none"></div>
+    <div class="absolute -top-56 -right-56 w-[600px] h-[600px] rounded-full pointer-events-none"
+         style="background: radial-gradient(circle, rgba(245,158,11,0.07) 0%, transparent 65%)"></div>
+    <div class="absolute -bottom-56 -left-56 w-[600px] h-[600px] rounded-full pointer-events-none"
+         style="background: radial-gradient(circle, rgba(30,58,95,0.06) 0%, transparent 65%)"></div>
+
+    <div class="max-w-6xl mx-auto px-6 py-28 relative z-10 w-full">
+      <div class="max-w-3xl">
+
+        <!-- Eyebrow -->
+        <div class="section-chip reveal mb-5">✦ Nhóm 10 thành viên · 2024</div>
+
+        <!-- Headline -->
+        <h1 class="font-heading font-bold text-5xl md:text-6xl lg:text-7xl leading-[1.08] mb-6 reveal">
+          Chúng tôi<br/>
+          <span class="gradient-text">thiết kế</span> &amp;<br/>
+          xây dựng tương lai
+        </h1>
+
+        <!-- Subtext -->
+        <p class="text-gray-500 text-lg md:text-xl leading-relaxed max-w-xl mb-10 reveal">
+          Một đội ngũ 10 sinh viên đam mê, kết hợp sức mạnh của
+          <strong class="text-navy font-semibold">thiết kế sáng tạo</strong>,
+          <strong class="text-navy font-semibold">truyền thông số</strong> và
+          <strong class="text-navy font-semibold">công nghệ</strong> — để tạo ra
+          những sản phẩm có tác động thực sự.
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="flex flex-wrap gap-4 mb-16 reveal">
+          <button class="btn-primary" id="cta-explore">
+            Khám phá dự án
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+          <a href="#team" class="btn-ghost">
+            Gặp gỡ đội ngũ
+            <i class="fa-solid fa-users text-sm"></i>
+          </a>
+        </div>
+
+        <!-- Stats row -->
+        <div class="flex flex-wrap items-center gap-8 reveal">
+          <div>
+            <p class="font-heading font-bold text-3xl text-navy">10</p>
+            <p class="text-xs text-gray-400 mt-0.5 uppercase tracking-wide font-medium">Thành viên</p>
+          </div>
+          <div class="h-10 w-px bg-gray-200"></div>
+          <div>
+            <p class="font-heading font-bold text-3xl text-navy">12+</p>
+            <p class="text-xs text-gray-400 mt-0.5 uppercase tracking-wide font-medium">Dự án</p>
+          </div>
+          <div class="h-10 w-px bg-gray-200"></div>
+          <div>
+            <p class="font-heading font-bold text-3xl text-navy">3</p>
+            <p class="text-xs text-gray-400 mt-0.5 uppercase tracking-wide font-medium">Lĩnh vực</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-gray-400">
+      <span class="text-xs tracking-widest uppercase font-medium">Cuộn xuống</span>
+      <div class="w-5 h-8 border-2 border-gray-300 rounded-full flex justify-center pt-1.5">
+        <div class="w-1 h-2 bg-gray-400 rounded-full bounce-dot"></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════════════
+       ABOUT
+  ════════════════════════════════════════════ -->
+  <section id="about" class="py-24 bg-gray-50">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="grid md:grid-cols-2 gap-14 items-center">
+
+        <!-- Left: Text -->
+        <div>
+          <div class="section-chip reveal">Về chúng tôi</div>
+          <h2 class="font-heading font-bold text-4xl md:text-5xl text-navy mt-4 mb-6 leading-tight reveal">
+            Sáng tạo không<br/>biên giới
+          </h2>
+          <p class="text-gray-500 leading-relaxed mb-4 reveal">
+            Walvox Studio là nhóm sinh viên đa ngành — nơi mỗi người mang một thế mạnh
+            độc đáo: UI/UX, thiết kế đồ họa, lập trình web, truyền thông số và quản lý
+            dự án.
+          </p>
+          <p class="text-gray-500 leading-relaxed reveal">
+            Chúng tôi tin vào sức mạnh của sự kết hợp: khi thiết kế gặp công nghệ,
+            khi ý tưởng gặp thực thi, kết quả luôn vượt kỳ vọng. Đây là portfolio
+            chung của cả nhóm — hành trình học hỏi và sáng tạo của chúng tôi.
+          </p>
+        </div>
+
+        <!-- Right: Value cards 2x2 -->
+        <div class="grid grid-cols-2 gap-4">
+          <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm reveal sd-1">
+            <div class="text-3xl mb-3">🎨</div>
+            <h4 class="font-heading font-semibold text-navy text-base mb-1">Thiết kế</h4>
+            <p class="text-gray-400 text-sm">UI/UX · Graphic · Motion</p>
+          </div>
+          <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm reveal sd-2">
+            <div class="text-3xl mb-3">📡</div>
+            <h4 class="font-heading font-semibold text-navy text-base mb-1">Truyền thông</h4>
+            <p class="text-gray-400 text-sm">Social · Content · Video</p>
+          </div>
+          <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm reveal sd-3">
+            <div class="text-3xl mb-3">💻</div>
+            <h4 class="font-heading font-semibold text-navy text-base mb-1">Công nghệ</h4>
+            <p class="text-gray-400 text-sm">Frontend · Backend · API</p>
+          </div>
+          <div class="p-5 rounded-2xl reveal sd-4" style="background:#1E3A5F;">
+            <div class="text-3xl mb-3">🚀</div>
+            <h4 class="font-heading font-semibold text-white text-base mb-1">Tầm nhìn</h4>
+            <p class="text-amber-400 text-sm font-medium">Tạo tác động thực sự</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════════════
+       TEAM
+  ════════════════════════════════════════════ -->
+  <section id="team" class="py-24 bg-white">
+    <div class="max-w-6xl mx-auto px-6">
+
+      <!-- Section header -->
+      <div class="text-center mb-16">
+        <div class="section-chip reveal">Đội ngũ</div>
+        <h2 class="font-heading font-bold text-4xl md:text-5xl text-navy mt-4 mb-4 reveal">
+          10 con người · 1 đội ngũ
+        </h2>
+        <p class="text-gray-500 max-w-lg mx-auto text-base reveal">
+          Mỗi thành viên là một mảnh ghép không thể thiếu.
+          <span class="text-amber-600 font-medium">Nhấp vào card</span> để xem CV chi tiết.
+        </p>
+      </div>
+
+      <!-- Team grid — populated by app.js | 10 members: 1→2→5 cols (no orphan) -->
+      <div id="team-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+        <!-- Injected dynamically -->
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════════════
+       PROJECTS
+  ════════════════════════════════════════════ -->
+  <section id="projects" class="py-24 bg-gray-50">
+    <div class="max-w-6xl mx-auto px-6">
+
+      <!-- Section header -->
+      <div class="text-center mb-16">
+        <div class="section-chip reveal">Dự án</div>
+        <h2 class="font-heading font-bold text-4xl md:text-5xl text-navy mt-4 mb-4 reveal">
+          Hành trình sáng tạo
+        </h2>
+        <p class="text-gray-500 max-w-lg mx-auto text-base reveal">
+          Từ branding và thiết kế đồ họa đến chiến dịch truyền thông và sản phẩm số —
+          đây là những gì chúng tôi đã xây dựng cùng nhau.
+        </p>
+      </div>
+
+      <!-- Masonry grid — populated by app.js -->
+      <div id="projects-grid" class="masonry">
+        <!-- Injected dynamically -->
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════════════
+       FOOTER / CONTACT
+  ════════════════════════════════════════════ -->
+  <footer id="contact" style="background:#0F1E31;" class="pt-16 pb-8">
+    <div class="max-w-6xl mx-auto px-6">
+
+      <!-- 3-col grid -->
+      <div class="grid md:grid-cols-3 gap-10 mb-12">
+
+        <!-- Col 1 — Brand + Social -->
+        <div>
+          <div class="flex items-center gap-2.5 mb-4">
+            <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
+                 style="background:#F59E0B;">
+              <span class="font-heading font-bold text-xs" style="color:#1E3A5F;">W</span>
+            </div>
+            <span class="font-heading font-bold text-white text-lg">
+              Walvox Studio
+            </span>
+          </div>
+          <p class="text-gray-400 text-sm leading-relaxed mb-5">
+            Nhóm 10 sinh viên với đam mê thiết kế sáng tạo, truyền thông số và phát triển sản phẩm kỹ thuật số.
+          </p>
+          <div class="flex gap-2.5">
+            <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-btn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" class="social-btn"><i class="fab fa-github"></i></a>
+            <a href="#" class="social-btn"><i class="fab fa-tiktok"></i></a>
+          </div>
+        </div>
+
+        <!-- Col 2 — Quick links -->
+        <div>
+          <h4 class="font-heading font-semibold text-white mb-4">Liên kết nhanh</h4>
+          <ul class="space-y-2.5">
+            <li><a href="#about"    class="text-gray-400 hover:text-amber-400 text-sm transition-colors">→ Giới thiệu nhóm</a></li>
+            <li><a href="#team"     class="text-gray-400 hover:text-amber-400 text-sm transition-colors">→ Đội ngũ thành viên</a></li>
+            <li><a href="#projects" class="text-gray-400 hover:text-amber-400 text-sm transition-colors">→ Dự án nổi bật</a></li>
+            <li><a href="#contact"  class="text-gray-400 hover:text-amber-400 text-sm transition-colors">→ Liên hệ hợp tác</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3 — Contact info -->
+        <div>
+          <h4 class="font-heading font-semibold text-white mb-4">Liên hệ</h4>
+          <ul class="space-y-3 text-sm text-gray-400">
+            <li class="flex items-center gap-3">
+              <i class="fa-solid fa-envelope w-4 text-amber-400"></i>
+              <span>walvoxstudio@group.edu.vn</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <i class="fa-solid fa-location-dot w-4 text-amber-400"></i>
+              <span>TP. Hồ Chí Minh, Việt Nam</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <i class="fa-solid fa-graduation-cap w-4 text-amber-400"></i>
+              <span>Sinh viên năm 3 &amp; 4</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <i class="fa-solid fa-clock w-4 text-amber-400"></i>
+              <span>Phản hồi trong 24h</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bottom bar -->
+      <div class="border-t pt-8 flex flex-col sm:flex-row items-center justify-between gap-3"
+           style="border-color:rgba(255,255,255,0.08)">
+        <p class="text-gray-500 text-sm">© 2024 Walvox Studio. All rights reserved.</p>
+        <p class="text-gray-600 text-xs">Built with ♥ · HTML + Tailwind CSS + Vanilla JS</p>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ════════════════════════════════════════════
+       MODAL OVERLAY
+  ════════════════════════════════════════════ -->
+  <div id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-name-heading">
+    <div id="modal-box">
+      <button id="modal-close" aria-label="Đóng">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <!-- Avatar + Name block -->
+      <div class="text-center mb-6">
+        <div id="modal-avatar"
+             class="w-24 h-24 rounded-full mx-auto mb-4 flex items-center justify-center text-4xl"
+             style="border: 4px solid #F59E0B;"></div>
+        <h3 id="modal-name-heading"
+            class="font-heading font-bold text-2xl mb-1"
+            style="color:#1E3A5F;"></h3>
+        <p id="modal-role" class="font-medium text-amber-500"></p>
+      </div>
+
+      <!-- Divider -->
+      <hr class="border-gray-100 mb-5" />
+
+      <!-- Bio -->
+      <div class="mb-5">
+        <h4 class="text-xs font-heading font-bold uppercase tracking-widest text-gray-400 mb-2">Giới thiệu</h4>
+        <p id="modal-bio" class="text-gray-600 text-sm leading-relaxed"></p>
+      </div>
+
+      <!-- Skills -->
+      <div class="mb-5">
+        <h4 class="text-xs font-heading font-bold uppercase tracking-widest text-gray-400 mb-2">Kỹ năng</h4>
+        <div id="modal-skills" class="flex flex-wrap gap-1.5"></div>
+      </div>
+
+      <!-- Education -->
+      <div class="mb-5">
+        <h4 class="text-xs font-heading font-bold uppercase tracking-widest text-gray-400 mb-2">Học vấn</h4>
+        <p id="modal-edu" class="text-gray-600 text-sm flex items-start gap-2">
+          <i class="fa-solid fa-graduation-cap text-amber-400 mt-0.5"></i>
+          <span></span>
+        </p>
+      </div>
+
+      <!-- Projects count -->
+      <div class="mb-6 p-4 rounded-xl bg-navy-50 flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
+             style="background:#1E3A5F;">
+          <i class="fa-solid fa-folder-open text-amber-400 text-sm"></i>
+        </div>
+        <div>
+          <p class="font-heading font-semibold text-navy text-sm" id="modal-project-count">0 dự án</p>
+          <p class="text-gray-400 text-xs">đã tham gia cùng nhóm</p>
+        </div>
+      </div>
+
+      <!-- Action buttons -->
+      <div class="flex gap-3">
+        <a id="modal-portfolio-link" href="#" target="_blank" rel="noopener"
+           class="btn-primary flex-1 justify-center">
+          <i class="fa-solid fa-arrow-up-right-from-square text-sm"></i>
+          Portfolio cá nhân
+        </a>
+        <a id="modal-email-link" href="#"
+           class="btn-ghost !border-gray-200 flex-shrink-0">
+          <i class="fa-solid fa-envelope text-sm"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
